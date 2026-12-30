@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nibin Baby Roshen — Computer Science &amp; ML</title>
 <meta name="description" content="Nibin Baby Roshen, final-year Computer Science student in Thiruvananthapuram building machine learning, computer vision, web, and IoT systems.">
+<link rel="canonical" href="https://nibin12343.github.io/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nibin Baby Roshen">
+<meta property="og:title" content="Nibin Baby Roshen — Computer Science &amp; ML">
+<meta property="og:description" content="Final-year Computer Science student in Thiruvananthapuram building machine learning, computer vision, web, and IoT systems.">
+<meta property="og:url" content="https://nibin12343.github.io/">
+<meta property="og:image" content="https://nibin12343.github.io/assets/og-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nibin Baby Roshen — Computer Science &amp; ML portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nibin Baby Roshen — Computer Science &amp; ML">
+<meta name="twitter:description" content="Final-year Computer Science student in Thiruvananthapuram building machine learning, computer vision, web, and IoT systems.">
+<meta name="twitter:image" content="https://nibin12343.github.io/assets/og-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -41,6 +58,7 @@ a{
   transition:color .15s,text-decoration-color .15s;
 }
 a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;color:var(--ink)}
 
 .shell{max-width:68rem;margin:0 auto;padding:0 1.5rem}
 
@@ -101,6 +119,7 @@ nav a:hover{color:var(--ink)}
 }
 .hero-links a{text-decoration-color:var(--ink);color:var(--ink)}
 .hero-links a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;color:var(--ink)}
 
 /* Section chrome */
 section{padding:3.8rem 0;border-bottom:1px solid var(--rule)}
@@ -383,7 +402,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <a class="proj-link" href="https://github.com/nibin12343/VulnGuard-An-AI-Based-Binary-Vulnerability-Analyzer" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
       <div class="proj-body">
-        <p>Detects 33 software weakness classes (CWE) in C/C++ source code and compiled PE, ELF, JAR, and Python wheel files using a hybrid GCN, CNN, and attention network. I trained the detection model and built parts of the frontend. On 1,527 test samples from Juliet 1.3 and FormAI-v2, it reached <strong>90.9%</strong> vulnerable-or-safe accuracy and <strong>71.5%</strong> exact CWE accuracy.</p>
+        <p>Detects 33 software weakness classes (CWE) plus SAFE in C/C++ source code and compiled PE, ELF, JAR, and Python wheel files (up to 50 MB) using a hybrid GCN, CNN, and attention network with Ghidra headless analysis (<code>objdump</code> fallback). I trained the detection model and built parts of the frontend. On 1,527 test samples from Juliet 1.3 and FormAI-v2, it reached <strong>90.9%</strong> vulnerable-or-safe accuracy and <strong>71.5%</strong> exact CWE accuracy, exporting HTML, PDF, and SARIF 2.1.0 audit reports.</p>
         <div class="fig-stack">
           <figure>
             <div class="frame"><img src="assets/vulnguard_homepage.png" alt="VulnGuard Observatory home screen" loading="lazy"></div>
@@ -412,7 +431,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <a class="proj-link" href="https://github.com/nibin12343/AI-Gym-Fitness-Assistant" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
       <div class="proj-body">
-        <p>Tracks squats, push-ups, and bicep curls from a standard webcam using MediaPipe Pose. Reps are counted with a finite state machine using hysteresis and EMA smoothing to avoid jitter, with real-time form warnings, local SQLite workout history, and a Gemini coach that reads your recent sessions.</p>
+        <p>Tracks push-ups (150°→70°), squats (165°→90°), and bicep curls (150°→50°) from a webcam at <strong>30+ FPS</strong> using MediaPipe Pose. Reps are counted with a 3-stage finite state machine (start → descent → ascent), <strong>±4°</strong> hysteresis guards, velocity-based EMA smoothing (α = 0.4), and 16:9 aspect correction. Sessions are saved locally in SQLite, feeding a Gemini (<code>gemini-2.5-flash</code>) coach grounded in your last 5 workouts and 18 YAML exercise definitions.</p>
         <div class="fig-stack">
           <figure>
             <div class="frame">
@@ -441,7 +460,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <a class="proj-link" href="https://github.com/nibin12343/Water-Monitoring-System" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
       <div class="proj-body">
-        <p>Measures overhead tank water level alongside pH and TDS in real time, switches the pump automatically with threshold hysteresis or manually from the browser, and serves its monitoring interface directly from the ESP32 over local Wi-Fi.</p>
+        <p>Monitors overhead tank water level with an AJ-SR04M waterproof ultrasonic sensor (30-sample median filter) alongside pH (0–14), TDS (ppm), and turbidity probes using polynomial calibration. Pump automation turns ON below <strong>20%</strong> and OFF at a configurable target (default <strong>75%</strong>), with NVS persistence and a cookie-authenticated REST API (<code>/login</code>, <code>/data</code>, <code>/setlevel</code>, <code>/pump</code>, <code>/logout</code>) served straight from the ESP32 over local Wi-Fi.</p>
         <div class="fig-pair">
           <figure>
             <div class="frame"><img src="assets/aquaguardian_prototype.jpg" alt="AquaGuardian IoT prototype setup on glass table" loading="lazy"></div>
@@ -464,7 +483,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <a class="proj-link" href="https://github.com/nibin12343/AI-Emotion-Analytics-System" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
       <div class="proj-body">
-        <p>Reads a live webcam feed, detects faces with OpenCV, and classifies seven facial expressions every third frame using pretrained DeepFace models to keep rendering responsive, showing the bounding box, dominant emotion, and confidence score in Streamlit.</p>
+        <p>Captures a live webcam feed with OpenCV and classifies 7 facial expressions (angry, disgust, fear, happy, sad, surprise, neutral) using pretrained DeepFace and TensorFlow (<code>tf-keras</code>) models. Inference runs every <strong>3rd</strong> frame with cached bounding-box overlays to prevent flicker and keep the Streamlit dashboard responsive while displaying the dominant emotion and confidence score.</p>
         <figure>
           <div class="frame"><img src="assets/emotion_detection_output.png" alt="Live webcam emotion detection output showing Neutral 100%" loading="lazy"></div>
           <figcaption>Fig. 4.1 — Live detection output on a webcam feed</figcaption>
@@ -481,7 +500,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <a class="proj-link" href="https://github.com/mohmedfahad/careerpathagent" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
       <div class="proj-body">
-        <p>A conversational career advisor built around four steps: perception, reasoning, action, and adaptation. It extracts a user profile from chat, retrieves matching roles via ChromaDB, compares skill gaps against user constraints like budget, and revises its roadmap when preferences change.</p>
+        <p>A 4-stage conversational career advisor (perception, reasoning, action, adaptation) built with <code>gemini-flash-latest</code> and <code>models/gemini-embedding-2</code>. It extracts a structured profile from chat, retrieves the top <strong>6</strong> matching roles from ChromaDB, grounds recommendations with live web search, and ranks the top <strong>3</strong> careers with match scores, skill-gap breakdowns, and 3-phase learning roadmaps that adapt when constraints change.</p>
         <figure>
           <div class="frame"><img src="assets/careerpath_demo.png" alt="CareerPath Agent Streamlit UI displaying recommendation report" loading="lazy"></div>
           <figcaption>Fig. 5.1 — Streamlit UI rendered with sample output from example_chat_output.md</figcaption>
