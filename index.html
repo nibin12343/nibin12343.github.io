@@ -22,6 +22,31 @@
 <meta name="twitter:title" content="Nibin Baby Roshen — Computer Science &amp; ML">
 <meta name="twitter:description" content="Final-year Computer Science student in Thiruvananthapuram building machine learning, computer vision, web, and IoT systems.">
 <meta name="twitter:image" content="https://nibin12343.github.io/assets/og-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nibin Baby Roshen",
+  "url": "https://nibin12343.github.io/",
+  "email": "mailto:nibinroshen@gmail.com",
+  "jobTitle": "Computer Science & ML Student",
+  "description": "Final-year Computer Science student building machine learning, computer vision, generative AI, web, and IoT systems.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Thiruvananthapuram",
+    "addressRegion": "Kerala",
+    "addressCountry": "IN"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "St. Thomas Institute for Science & Technology"
+  },
+  "sameAs": [
+    "https://github.com/nibin12343",
+    "https://www.linkedin.com/in/nibin-baby-roshen-3a8387346/"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -31,7 +56,7 @@
   --tray:#f0eee8;
   --ink:#181816;
   --mid:#4d4a44;
-  --mute:#736f66;
+  --mute:#635f57;
   --rule:#dedad0;
   --accent:#1b5140;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
@@ -39,7 +64,7 @@
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:2rem}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{
   margin:0;
   background:var(--paper);
@@ -48,6 +73,7 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
+body.lb-open{overflow:hidden}
 ::selection{background:var(--accent);color:#faf9f6}
 a{
   color:var(--ink);
@@ -58,14 +84,32 @@ a{
   transition:color .15s,text-decoration-color .15s;
 }
 a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:1px;
+}
 code{font-family:var(--mono);font-size:.86em;color:var(--ink)}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--ink);color:var(--paper);
+  padding:.55rem .9rem;
+  font:500 .78rem/1 var(--mono);
+  text-decoration:none;
+}
+.skip-link:focus{left:1rem;top:.75rem}
 
 .shell{max-width:68rem;margin:0 auto;padding:0 1.5rem}
 
 /* Header */
 header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,249,246,.94);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);
-  padding:1.15rem 0;
+  padding:1rem 0;
 }
 .header-row{
   display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
@@ -91,7 +135,7 @@ nav a:hover{color:var(--ink)}
   grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
   gap:2.5rem 3.5rem;
   align-items:end;
-  padding:4.75rem 0 4rem;
+  padding:4.5rem 0 3.75rem;
   border-bottom:1px solid var(--ink);
 }
 .hero h1{
@@ -114,19 +158,27 @@ nav a:hover{color:var(--ink)}
   max-width:34ch;
 }
 .hero-links{
-  display:flex;flex-wrap:wrap;gap:.55rem 1.35rem;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.55rem 1.35rem;
   font:400 .84rem/1.5 var(--mono);
 }
 .hero-links a{text-decoration-color:var(--ink);color:var(--ink)}
 .hero-links a:hover{color:var(--accent);text-decoration-color:var(--accent)}
-code{font-family:var(--mono);font-size:.86em;color:var(--ink)}
+.email-group{display:inline-flex;align-items:baseline;gap:.45rem}
+.copy-btn{
+  appearance:none;background:none;border:0;padding:0;
+  font:400 .72rem/1 var(--mono);
+  color:var(--mute);cursor:pointer;
+  transition:color .15s;
+}
+.copy-btn:hover{color:var(--accent)}
+.copy-btn[data-copied="true"]{color:var(--accent);font-weight:500}
 
 /* Section chrome */
-section{padding:3.8rem 0;border-bottom:1px solid var(--rule)}
+section{padding:3.6rem 0;border-bottom:1px solid var(--rule)}
 section:last-of-type{border-bottom:0}
 .sec-label{
   display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
-  margin-bottom:2.4rem;
+  margin-bottom:2.3rem;
 }
 .sec-label h2{
   font:400 clamp(1.75rem,3vw,2.2rem)/1.1 var(--serif);
@@ -144,20 +196,19 @@ section:last-of-type{border-bottom:0}
   display:grid;
   grid-template-columns:minmax(0,17rem) minmax(0,1fr);
   gap:1.5rem 3.2rem;
-  padding:2.8rem 0;
+  padding:2.65rem 0;
   border-top:1px solid var(--rule);
 }
 .project:first-of-type{border-top:0;padding-top:0}
-.project:last-of-type{padding-bottom:0}
 
-.proj-side{position:sticky;top:1.5rem;align-self:start}
+.proj-side{position:sticky;top:4.5rem;align-self:start}
 .proj-num{
   font:500 .76rem/1 var(--mono);
   color:var(--accent);
   letter-spacing:.04em;
   margin-bottom:.7rem;
 }
-.proj-side h3{
+.proj-side h3,.proj-compact h3{
   font:500 1.48rem/1.15 var(--serif);
   letter-spacing:-.015em;
   margin:0 0 .65rem;
@@ -166,6 +217,10 @@ section:last-of-type{border-bottom:0}
   font:400 .76rem/1.6 var(--mono);
   color:var(--mute);
   margin:0 0 .9rem;
+}
+.proj-role{
+  color:var(--ink);
+  font-weight:500;
 }
 .proj-stack{
   font:400 .76rem/1.6 var(--mono);
@@ -181,13 +236,41 @@ section:last-of-type{border-bottom:0}
 }
 
 .proj-body p{
-  margin:0 0 1.5rem;
+  margin:0 0 1.45rem;
   font-size:1rem;
   line-height:1.65;
   color:var(--mid);
   max-width:60ch;
 }
-.proj-body p strong{color:var(--ink);font-weight:600}
+.proj-body p strong,.proj-compact p strong{color:var(--ink);font-weight:600}
+
+/* Compact 2-column row for projects 04 & 05 */
+.proj-compact-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2.4rem 3.2rem;
+  padding-top:2.65rem;
+  border-top:1px solid var(--rule);
+}
+.proj-compact{
+  display:flex;flex-direction:column;
+}
+.proj-compact h3{font-size:1.34rem;margin-bottom:.45rem}
+.proj-compact .proj-meta{margin-bottom:.65rem}
+.proj-compact p{
+  margin:0 0 1.15rem;
+  font-size:.95rem;
+  line-height:1.62;
+  color:var(--mid);
+}
+.proj-compact figure{margin-top:auto}
+.proj-compact-foot{
+  display:flex;align-items:baseline;justify-content:space-between;gap:.75rem 1.2rem;flex-wrap:wrap;
+  margin-top:.9rem;padding-top:.75rem;border-top:1px solid var(--rule);
+}
+.proj-compact-foot .proj-stack{
+  margin:0;padding:0;border:0;
+}
 
 /* Media figures */
 .fig-stack{display:grid;gap:1.25rem}
@@ -205,7 +288,7 @@ figure{margin:0}
 }
 .frame img:hover{opacity:.93}
 .frame video{
-  display:block;width:100%;aspect-ratio:16/9;background:#111110;
+  display:block;width:100%;aspect-ratio:16/9;background:#111110;object-fit:cover;
 }
 figcaption{
   font:400 .73rem/1.45 var(--mono);
@@ -241,9 +324,14 @@ figcaption{
   color:var(--mid);font-size:.95rem;
 }
 .exp-list li{margin:.28rem 0}
+.exp-cred{
+  font:400 .75rem/1.5 var(--mono);
+  color:var(--mute);
+  margin-top:.45rem;
+}
 
 /* Skills index */
-.skill-table{border-top:1px solid var(--rule)}
+.skill-table{border-top:1px solid var(--rule);margin:0}
 .skill-row{
   display:grid;
   grid-template-columns:minmax(0,17rem) minmax(0,1fr);
@@ -288,6 +376,7 @@ figcaption{
   font:400 .78rem/1.5 var(--mono);
   color:var(--mute);
 }
+.edu-member{margin-top:.85rem}
 .cert-list{margin:0;padding:0;list-style:none}
 .cert-list li{
   padding:.7rem 0;
@@ -342,9 +431,10 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;padding:3.2rem 0 2.6rem;gap:1.6rem}
   .hero-bio p{max-width:none}
-  .project,.exp-row,.skill-row,.edu-grid{grid-template-columns:1fr}
+  .project,.proj-compact-grid,.exp-row,.skill-row,.edu-grid{grid-template-columns:1fr}
   .proj-side{position:static}
   .project{gap:1.2rem;padding:2.2rem 0}
+  .proj-compact-grid{gap:2.2rem;padding-top:2.2rem}
   .exp-row{gap:.3rem;padding:1.3rem 0}
   .skill-row{gap:.15rem;padding:.75rem 0}
   .fig-pair{grid-template-columns:1fr}
@@ -352,12 +442,25 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 }
 @media(max-width:520px){
   .shell{padding:0 1.1rem}
-  nav{gap:1rem}
+  nav{gap:.95rem}
   .lightbox{padding:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  a,.frame img,.copy-btn{transition:none}
+}
+@media print{
+  header,.copy-btn,.lightbox,.skip-link{display:none!important}
+  body{background:#fff;color:#111;font-size:10pt}
+  .hero{padding:0 0 1.2rem}
+  section{padding:1.2rem 0}
+  .proj-side{position:static}
+  .project,.proj-compact,.exp-row{break-inside:avoid}
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header id="top">
   <div class="shell header-row">
@@ -372,7 +475,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   </div>
 </header>
 
-<main class="shell">
+<main id="main" class="shell">
   <div class="hero">
     <div>
       <h1>Nibin Baby<br>Roshen</h1>
@@ -381,7 +484,10 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     <div class="hero-bio">
       <p>Final-year Computer Science student working on machine learning, computer vision, and full-stack software. Currently finishing a binary vulnerability analyzer capstone and looking for AI/ML or software engineering roles.</p>
       <div class="hero-links">
-        <a href="mailto:nibinroshen@gmail.com">nibinroshen@gmail.com</a>
+        <span class="email-group">
+          <a href="mailto:nibinroshen@gmail.com">nibinroshen@gmail.com</a>
+          <button type="button" class="copy-btn" id="copyEmail" aria-label="Copy email address" aria-live="polite">[copy]</button>
+        </span>
         <a href="assets/Nibin_Baby_Roshen_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <a href="https://github.com/nibin12343" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/nibin-baby-roshen-3a8387346/" target="_blank" rel="noopener">LinkedIn</a>
@@ -399,7 +505,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <div class="proj-side">
         <div class="proj-num">01</div>
         <h3>VulnGuard</h3>
-        <div class="proj-meta">Capstone &nbsp;·&nbsp; Team of 4<br>In progress, 2027</div>
+        <div class="proj-meta">Capstone &nbsp;·&nbsp; Team of 4<br><span class="proj-role">Role: Model training &amp; frontend</span><br>In progress, 2027</div>
         <div class="proj-stack">Python / PyTorch Geometric / Flask / Ghidra</div>
         <a class="proj-link" href="https://github.com/nibin12343/VulnGuard-An-AI-Based-Binary-Vulnerability-Analyzer" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
@@ -407,16 +513,16 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <p>Detects 33 software weakness classes (CWE) plus SAFE in C/C++ source code and compiled PE, ELF, JAR, and Python wheel files (up to 50 MB) using a hybrid GCN, CNN, and attention network with Ghidra headless analysis (<code>objdump</code> fallback), taint analysis, and attention-weight explainability. I trained the detection model and built parts of the frontend. On 1,527 test samples from Juliet 1.3 and FormAI-v2, it reached <strong>90.9%</strong> vulnerable-or-safe accuracy and <strong>71.5%</strong> exact CWE accuracy, with Gemini-assisted C fixes and HTML, PDF, and SARIF 2.1.0 audit reports.</p>
         <div class="fig-stack">
           <figure>
-            <div class="frame"><img src="assets/vulnguard_homepage.png" alt="VulnGuard Observatory home screen" loading="lazy"></div>
+            <div class="frame"><img src="assets/vulnguard_homepage.png" alt="VulnGuard Observatory home screen" width="1010" height="568" decoding="async"></div>
             <figcaption>Fig. 1.1 — Observatory home screen</figcaption>
           </figure>
           <div class="fig-pair">
             <figure>
-              <div class="frame"><img src="assets/vulnguard_audit_report.png" alt="VulnGuard audit report for vuln.c showing CWE-476" loading="lazy"></div>
+              <div class="frame"><img src="assets/vulnguard_audit_report.png" alt="VulnGuard audit report for vuln.c showing CWE-476" width="1010" height="568" loading="lazy" decoding="async"></div>
               <figcaption>Fig. 1.2 — Audit report (CWE-476, CVSS 8.8)</figcaption>
             </figure>
             <figure>
-              <div class="frame"><img src="assets/vulnguard_differential_report.png" alt="Differential audit verifying remediation" loading="lazy"></div>
+              <div class="frame"><img src="assets/vulnguard_differential_report.png" alt="Differential audit verifying remediation" width="1010" height="568" loading="lazy" decoding="async"></div>
               <figcaption>Fig. 1.3 — Differential check confirming patch</figcaption>
             </figure>
           </div>
@@ -438,15 +544,15 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <figure>
             <div class="frame">
               <video controls playsinline preload="metadata" poster="assets/gym_dashboard.png">
-                <source src="assets/gym_workout_demo.webm" type="video/webm">
                 <source src="assets/gym_workout_demo.mp4" type="video/mp4">
-                Your browser cannot play this video. <a href="assets/gym_workout_demo.webm">Download demo</a>.
+                <source src="assets/gym_workout_demo.webm" type="video/webm">
+                Your browser cannot play this video. <a href="assets/gym_workout_demo.mp4">Download demo</a>.
               </video>
             </div>
             <figcaption>Fig. 2.1 — One-minute demo: dashboard, live rep counting, form feedback, and analytics</figcaption>
           </figure>
           <figure>
-            <div class="frame"><img src="assets/gym_buddy_chat_demo.png" alt="AI coach chat interface" loading="lazy"></div>
+            <div class="frame"><img src="assets/gym_buddy_chat_demo.png" alt="AI coach chat interface" width="852" height="432" loading="lazy" decoding="async"></div>
             <figcaption>Fig. 2.2 — Session-aware coach chat</figcaption>
           </figure>
         </div>
@@ -465,50 +571,48 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <p>Monitors overhead tank water level with an AJ-SR04M waterproof ultrasonic sensor (30-sample median filter) alongside pH (0–14), TDS (ppm), and turbidity probes using polynomial calibration. Pump automation turns ON below <strong>20%</strong> and OFF at a configurable target (default <strong>75%</strong>), with NVS persistence and a cookie-authenticated REST API (<code>/login</code>, <code>/data</code>, <code>/setlevel</code>, <code>/pump</code>, <code>/logout</code>) served straight from the ESP32 over local Wi-Fi.</p>
         <div class="fig-pair">
           <figure>
-            <div class="frame"><img src="assets/aquaguardian_prototype.jpg" alt="AquaGuardian IoT prototype setup on glass table" loading="lazy"></div>
+            <div class="frame"><img src="assets/aquaguardian_prototype.jpg" alt="AquaGuardian IoT prototype setup with ESP32 dashboard on laptop" width="1344" height="756" loading="lazy" decoding="async"></div>
             <figcaption>Fig. 3.1 — Prototype enclosure, tank, probes, and laptop</figcaption>
           </figure>
           <figure>
-            <div class="frame"><img src="assets/aquaguardian_dashboard.png" alt="AquaGuardian embedded ESP32 water quality dashboard" loading="lazy"></div>
+            <div class="frame"><img src="assets/aquaguardian_dashboard.png" alt="AquaGuardian embedded ESP32 water quality dashboard" width="1012" height="569" loading="lazy" decoding="async"></div>
             <figcaption>Fig. 3.2 — ESP32 web dashboard (sample readings)</figcaption>
           </figure>
         </div>
       </div>
     </article>
 
-    <article class="project">
-      <div class="proj-side">
+    <div class="proj-compact-grid">
+      <article class="proj-compact">
         <div class="proj-num">04</div>
         <h3>AI Emotion Analytics</h3>
-        <div class="proj-meta">Solo<br>UNLOX Internship</div>
-        <div class="proj-stack">Python / DeepFace / OpenCV / Streamlit</div>
-        <a class="proj-link" href="https://github.com/nibin12343/AI-Emotion-Analytics-System" target="_blank" rel="noopener">Source on GitHub</a>
-      </div>
-      <div class="proj-body">
-        <p>Captures a live webcam feed with OpenCV and classifies 7 facial expressions (angry, disgust, fear, happy, sad, surprise, neutral) using pretrained DeepFace and TensorFlow (<code>tf-keras</code>) models. Inference runs every <strong>3rd</strong> frame with cached bounding-box overlays to prevent flicker and keep the Streamlit dashboard responsive while displaying the dominant emotion and confidence score.</p>
+        <div class="proj-meta">Solo &nbsp;·&nbsp; UNLOX Internship</div>
+        <p>Captures live webcam video with OpenCV and classifies 7 facial expressions (angry, disgust, fear, happy, sad, surprise, neutral) via pretrained DeepFace and TensorFlow (<code>tf-keras</code>) models, running every <strong>3rd</strong> frame with cached bounding boxes in Streamlit.</p>
         <figure>
-          <div class="frame"><img src="assets/emotion_detection_output.png" alt="Live webcam emotion detection output showing Neutral 100%" loading="lazy"></div>
+          <div class="frame"><img src="assets/emotion_detection_output.png" alt="Live webcam emotion detection output showing Neutral 100%" width="1024" height="640" loading="lazy" decoding="async"></div>
           <figcaption>Fig. 4.1 — Live detection output on a webcam feed</figcaption>
         </figure>
-      </div>
-    </article>
+        <div class="proj-compact-foot">
+          <div class="proj-stack">Python / DeepFace / OpenCV / Streamlit</div>
+          <a class="proj-link" href="https://github.com/nibin12343/AI-Emotion-Analytics-System" target="_blank" rel="noopener">Source on GitHub</a>
+        </div>
+      </article>
 
-    <article class="project">
-      <div class="proj-side">
+      <article class="proj-compact">
         <div class="proj-num">05</div>
         <h3>CareerPath Agent</h3>
-        <div class="proj-meta">Team of 2<br>BharatCares Internship</div>
-        <div class="proj-stack">Python / Gemini / ChromaDB / RAG / Streamlit</div>
-        <a class="proj-link" href="https://github.com/mohmedfahad/careerpathagent" target="_blank" rel="noopener">Source on GitHub</a>
-      </div>
-      <div class="proj-body">
-        <p>A 4-stage conversational career advisor (perception, reasoning, action, adaptation) built with <code>gemini-flash-latest</code> and <code>models/gemini-embedding-2</code>. It extracts a structured profile from chat, retrieves the top <strong>6</strong> matching roles from ChromaDB, grounds recommendations with live web search, and ranks the top <strong>3</strong> careers with match scores, skill-gap breakdowns, and 3-phase learning roadmaps that adapt when constraints change — aligned with SDG 8 (Decent Work and Economic Growth).</p>
+        <div class="proj-meta">Team of 2 &nbsp;·&nbsp; BharatCares &nbsp;·&nbsp; <span class="proj-role">Role: Ranking &amp; roadmaps</span></div>
+        <p>4-stage conversational advisor built with <code>gemini-flash-latest</code> and <code>models/gemini-embedding-2</code>. Retrieves top <strong>6</strong> roles from ChromaDB with live web search; I built the career-ranking flow producing the top <strong>3</strong> matches, skill gaps, and 3-phase roadmaps (SDG 8).</p>
         <figure>
-          <div class="frame"><img src="assets/careerpath_demo.png" alt="CareerPath Agent Streamlit UI displaying recommendation report" loading="lazy"></div>
-          <figcaption>Fig. 5.1 — Streamlit UI rendered with sample output from example_chat_output.md</figcaption>
+          <div class="frame"><img src="assets/careerpath_demo.png" alt="CareerPath Agent Streamlit UI displaying recommendation report" width="1024" height="640" loading="lazy" decoding="async"></div>
+          <figcaption>Fig. 5.1 — Streamlit UI rendered from example_chat_output.md</figcaption>
         </figure>
-      </div>
-    </article>
+        <div class="proj-compact-foot">
+          <div class="proj-stack">Python / Gemini / ChromaDB / RAG / Streamlit</div>
+          <a class="proj-link" href="https://github.com/mohmedfahad/careerpathagent" target="_blank" rel="noopener">Source on GitHub</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section id="experience">
@@ -526,7 +630,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <li>Co-developed CareerPath Agent (team of 2) using Gemini, ChromaDB (RAG), and Streamlit.</li>
           <li>Built the career-ranking flow to compare options, flag skill gaps, and map out learning plans.</li>
         </ul>
-        <div class="cert-meta" style="margin-top:.45rem">Certificate ID: BHIBMAC04801</div>
+        <div class="exp-cred">Certificate ID: BHIBMAC04801</div>
       </div>
     </div>
 
@@ -539,7 +643,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <li>Built the AI Gym &amp; Fitness Assistant for webcam exercise tracking, rep counting, and form feedback with MediaPipe Pose, React, Flask, and SQLite.</li>
           <li>Created a scikit-learn workflow in Google Colab covering training, evaluation, and deployment.</li>
         </ul>
-        <div class="cert-meta" style="margin-top:.45rem">Certificate ID: UNXAI-INT-1517</div>
+        <div class="exp-cred">Certificate ID: UNXAI-INT-1517</div>
       </div>
     </div>
 
@@ -559,7 +663,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     <div class="sec-label">
       <h2>Technical Skills</h2>
     </div>
-    <dl class="skill-table" style="margin:0">
+    <dl class="skill-table">
       <div class="skill-row"><dt>Languages</dt><dd>Python, C, JavaScript</dd></div>
       <div class="skill-row"><dt>AI / ML</dt><dd>PyTorch, PyTorch Geometric, Keras, scikit-learn, CNN, GCN, self-attention, classification, regression</dd></div>
       <div class="skill-row"><dt>Computer Vision</dt><dd>OpenCV, MediaPipe, DeepFace, pose estimation</dd></div>
@@ -580,7 +684,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <h3>B.Tech, Computer Science and Engineering</h3>
         <p>St. Thomas Institute for Science &amp; Technology, Thiruvananthapuram</p>
         <div class="edu-date">Sep 2023 – May 2027</div>
-        <div class="edu-date" style="margin-top:.85rem">Student Member, Indian Society for Technical Education (ISTE)<br>Oct 2024 – Oct 2027 &nbsp;·&nbsp; SM No. 1064</div>
+        <div class="edu-date edu-member">Student Member, Indian Society for Technical Education (ISTE)<br>Oct 2024 – Oct 2027 &nbsp;·&nbsp; SM No. 1064</div>
       </div>
       <div>
         <div class="sub-kicker">Certifications</div>
@@ -624,22 +728,61 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
   const lbClose = document.getElementById('lbClose');
+  let lastTrigger = null;
 
   function open(img){
+    lastTrigger = img;
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt;
     const cap = img.closest('figure')?.querySelector('figcaption');
     lbCap.textContent = cap ? cap.textContent : img.alt;
     lb.classList.add('open');
+    document.body.classList.add('lb-open');
+    lbClose.focus();
   }
-  function close(){ lb.classList.remove('open'); }
+  function close(){
+    if (!lb.classList.contains('open')) return;
+    lb.classList.remove('open');
+    document.body.classList.remove('lb-open');
+    if (lastTrigger) lastTrigger.focus();
+  }
 
   document.querySelectorAll('.frame img').forEach(img => {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Enlarge image: ' + img.alt);
     img.addEventListener('click', () => open(img));
+    img.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
   });
   lb.addEventListener('click', e => { if (e.target !== lbImg) close(); });
   lbClose.addEventListener('click', close);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  const copyBtn = document.getElementById('copyEmail');
+  if (copyBtn) {
+    let timer;
+    copyBtn.addEventListener('click', async () => {
+      const email = 'nibinroshen@gmail.com';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        copyBtn.textContent = '[copied]';
+        copyBtn.dataset.copied = 'true';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          copyBtn.textContent = '[copy]';
+          copyBtn.dataset.copied = 'false';
+        }, 2000);
+      } catch (_) {}
+    });
+  }
 })();
 </script>
 </body>
