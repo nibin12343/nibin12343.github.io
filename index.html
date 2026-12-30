@@ -3,421 +3,617 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nibin Baby Roshen — AI/ML &amp; Software Engineer</title>
-<meta name="description" content="Portfolio of Nibin Baby Roshen, a final-year Computer Science student building AI, computer vision, web, and IoT applications.">
+<title>Nibin Baby Roshen — Computer Science &amp; ML</title>
+<meta name="description" content="Nibin Baby Roshen, final-year Computer Science student in Thiruvananthapuram building machine learning, computer vision, web, and IoT systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f9;
-  --surface:#ffffff;
-  --surface-alt:#eef2f7;
-  --fg:#111b2d;
-  --mute:#516077;
-  --line:#d5dde8;
-  --acc:#2443c7;
-  --acc-soft:rgba(36,67,199,.09);
-  --shadow:0 1px 2px rgba(17,27,45,.04),0 8px 24px rgba(17,27,45,.05);
-  box-sizing:border-box;
-  color-scheme:light;
+  --paper:#faf9f6;
+  --tray:#f0eee8;
+  --ink:#181816;
+  --mid:#4d4a44;
+  --mute:#736f66;
+  --rule:#dedad0;
+  --accent:#1b5140;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
 }
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0d1421;
-    --surface:#141e30;
-    --surface-alt:#1a263c;
-    --fg:#edf2f8;
-    --mute:#9eb0c8;
-    --line:#27354d;
-    --acc:#8fa6ff;
-    --acc-soft:rgba(143,166,255,.12);
-    --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.28);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0d1421;
-  --surface:#141e30;
-  --surface-alt:#1a263c;
-  --fg:#edf2f8;
-  --mute:#9eb0c8;
-  --line:#27354d;
-  --acc:#8fa6ff;
-  --acc-soft:rgba(143,166,255,.12);
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.28);
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:2rem}
 body{
   margin:0;
-  background:var(--bg);
-  color:var(--fg);
-  font:16.5px/1.6 "Bricolage Grotesque",system-ui,-apple-system,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 16px/1.62 var(--sans);
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
-a{color:var(--acc);text-decoration:none;text-underline-offset:3px}
-a:hover{text-decoration:underline}
+::selection{background:var(--accent);color:#faf9f6}
+a{
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-color:var(--rule);
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+  transition:color .15s,text-decoration-color .15s;
+}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 
-/* Sticky top bar */
-.topbar{
-  position:sticky;top:0;z-index:20;
-  background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.topbar-inner{
-  max-width:56rem;margin:auto;padding:.8rem 1.25rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-}
-.brand{font-weight:700;color:var(--fg);font-size:.98rem;letter-spacing:-.01em;white-space:nowrap}
-.brand:hover{text-decoration:none;color:var(--acc)}
-.topnav{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
-.topnav a{color:var(--mute);font-size:.9rem;font-weight:500}
-.topnav a:hover{color:var(--fg);text-decoration:none}
-.theme-btn{
-  border:1px solid var(--line);background:var(--surface);color:var(--fg);
-  border-radius:999px;padding:.3rem .75rem;font:500 .82rem/1 "Bricolage Grotesque",system-ui,sans-serif;
-  cursor:pointer;transition:border-color .15s,background .15s;
-}
-.theme-btn:hover{border-color:var(--acc);color:var(--acc)}
+.shell{max-width:68rem;margin:0 auto;padding:0 1.5rem}
 
-/* Main wrapper */
-main{max-width:56rem;margin:auto;padding:2.5rem 1.25rem 4rem}
+/* Header */
+header{
+  border-bottom:1px solid var(--rule);
+  padding:1.15rem 0;
+}
+.header-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+}
+.site-mark{
+  font:500 1.02rem/1 var(--serif);
+  text-decoration:none;color:var(--ink);letter-spacing:-.01em;
+}
+.site-mark:hover{color:var(--accent)}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+nav a{
+  font:400 .8rem/1 var(--mono);
+  text-transform:lowercase;
+  text-decoration:none;
+  color:var(--mute);
+  letter-spacing:.01em;
+}
+nav a:hover{color:var(--ink)}
 
 /* Hero */
-.hero{padding:2.2rem 0 2.5rem;border-bottom:1px solid var(--line)}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:.45rem;
-  font-size:.82rem;font-weight:600;color:var(--acc);
-  background:var(--acc-soft);padding:.3rem .75rem;border-radius:999px;margin-bottom:1.1rem;
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:2.5rem 3.5rem;
+  align-items:end;
+  padding:4.75rem 0 4rem;
+  border-bottom:1px solid var(--ink);
 }
-.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-h1{font-size:clamp(2.5rem,7.5vw,4.4rem);line-height:.98;letter-spacing:-.035em;margin:0 0 1rem;font-weight:700}
-.lead{font-size:1.12rem;color:var(--mute);max-width:44rem;margin:0 0 1.4rem}
-.contact-bar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
-.btn{
-  display:inline-flex;align-items:center;gap:.4rem;
-  padding:.55rem 1rem;border-radius:8px;font-size:.92rem;font-weight:600;
-  border:1px solid var(--line);background:var(--surface);color:var(--fg);
-  transition:transform .12s,border-color .15s,box-shadow .15s;
+.hero h1{
+  font:400 clamp(2.9rem,6.4vw,4.9rem)/.96 var(--serif);
+  letter-spacing:-.028em;
+  margin:0;
+  color:var(--ink);
 }
-.btn:hover{text-decoration:none;border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
-.btn-primary{background:var(--acc);border-color:var(--acc);color:#fff}
-:root[data-theme="dark"] .btn-primary{color:#0d1421}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-primary{color:#0d1421}}
-.btn-primary:hover{filter:brightness(1.08);color:#fff}
-:root[data-theme="dark"] .btn-primary:hover{color:#0d1421}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-primary:hover{color:#0d1421}}
+.hero-loc{
+  font:400 .78rem/1.4 var(--mono);
+  color:var(--mute);
+  margin-top:1.1rem;
+  letter-spacing:.02em;
+}
+.hero-bio p{
+  margin:0 0 1.25rem;
+  font-size:1.05rem;
+  line-height:1.62;
+  color:var(--mid);
+  max-width:34ch;
+}
+.hero-links{
+  display:flex;flex-wrap:wrap;gap:.55rem 1.35rem;
+  font:400 .84rem/1.5 var(--mono);
+}
+.hero-links a{text-decoration-color:var(--ink);color:var(--ink)}
+.hero-links a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 
-/* Sections */
-section{margin-top:3.5rem}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
-h2{font-size:1.55rem;letter-spacing:-.02em;margin:0;font-weight:700}
-.section-note{font-size:.88rem;color:var(--mute)}
-
-/* Cards */
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1.25rem;
+/* Section chrome */
+section{padding:3.8rem 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.sec-label{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  margin-bottom:2.4rem;
 }
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.45rem}
-h3{font-size:1.2rem;line-height:1.25;margin:0;font-weight:700;letter-spacing:-.01em}
-.meta{color:var(--mute);font-size:.88rem;white-space:nowrap}
-.card p{margin:.5rem 0 .8rem;color:var(--fg)}
-.card ul{margin:.45rem 0 .2rem;padding-left:1.2rem}
-.card li{margin:.3rem 0;color:var(--fg)}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 .9rem}
-.tag{
-  font-size:.78rem;font-weight:500;color:var(--mute);
-  background:var(--surface-alt);border:1px solid var(--line);
-  padding:.18rem .55rem;border-radius:6px;
+.sec-label h2{
+  font:400 clamp(1.75rem,3vw,2.2rem)/1.1 var(--serif);
+  letter-spacing:-.02em;
+  margin:0;
 }
-.card-link{font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;gap:.3rem}
+.sec-count{
+  font:400 .76rem/1 var(--mono);
+  color:var(--mute);
+  letter-spacing:.03em;
+}
 
-/* Media gallery */
-.media-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.1rem}
-.media-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+/* Editorial project entries */
+.project{
+  display:grid;
+  grid-template-columns:minmax(0,17rem) minmax(0,1fr);
+  gap:1.5rem 3.2rem;
+  padding:2.8rem 0;
+  border-top:1px solid var(--rule);
+}
+.project:first-of-type{border-top:0;padding-top:0}
+.project:last-of-type{padding-bottom:0}
+
+.proj-side{position:sticky;top:1.5rem;align-self:start}
+.proj-num{
+  font:500 .76rem/1 var(--mono);
+  color:var(--accent);
+  letter-spacing:.04em;
+  margin-bottom:.7rem;
+}
+.proj-side h3{
+  font:500 1.48rem/1.15 var(--serif);
+  letter-spacing:-.015em;
+  margin:0 0 .65rem;
+}
+.proj-meta{
+  font:400 .76rem/1.6 var(--mono);
+  color:var(--mute);
+  margin:0 0 .9rem;
+}
+.proj-stack{
+  font:400 .76rem/1.6 var(--mono);
+  color:var(--mid);
+  padding-top:.8rem;
+  border-top:1px solid var(--rule);
+  margin:0 0 1rem;
+}
+.proj-link{
+  font:500 .8rem/1.4 var(--mono);
+  color:var(--ink);
+  text-decoration-color:var(--ink);
+}
+
+.proj-body p{
+  margin:0 0 1.5rem;
+  font-size:1rem;
+  line-height:1.65;
+  color:var(--mid);
+  max-width:60ch;
+}
+.proj-body p strong{color:var(--ink);font-weight:600}
+
+/* Media figures */
+.fig-stack{display:grid;gap:1.25rem}
+.fig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 figure{margin:0}
-img,video{
-  display:block;width:100%;height:auto;
-  border:1px solid var(--line);border-radius:10px;background:var(--surface-alt);
+.frame{
+  background:var(--tray);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  overflow:hidden;
 }
-video{aspect-ratio:16/9;background:#0a0c0b}
-figcaption{color:var(--mute);font-size:.84rem;margin-top:.38rem}
-
-/* Compact 2-col project cards */
-.compact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
-.compact-grid .card{margin-bottom:0;display:flex;flex-direction:column}
-.compact-grid .card-link{margin-top:auto}
-
-/* Skills grid */
-.skills-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;
+.frame img{
+  display:block;width:100%;height:auto;cursor:zoom-in;
+  transition:opacity .15s;
 }
-.skill-group{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:1rem 1.15rem;box-shadow:var(--shadow);
+.frame img:hover{opacity:.93}
+.frame video{
+  display:block;width:100%;aspect-ratio:16/9;background:#111110;
 }
-.skill-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:.35rem}
-.skill-group p{margin:0;font-size:.93rem;color:var(--fg)}
+figcaption{
+  font:400 .73rem/1.45 var(--mono);
+  color:var(--mute);
+  margin-top:.45rem;
+}
 
-/* Education & Certifications split */
-.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
-.two-col .card{margin-bottom:0}
-.cert-item{padding:.75rem 0;border-top:1px solid var(--line)}
-.cert-item:first-of-type{border-top:0;padding-top:.2rem}
-.cert-title{font-weight:600;font-size:.98rem;margin:0}
-.cert-meta{color:var(--mute);font-size:.86rem;margin-top:.15rem}
+/* Experience ledger */
+.exp-row{
+  display:grid;
+  grid-template-columns:minmax(0,17rem) minmax(0,1fr);
+  gap:.6rem 3.2rem;
+  padding:1.65rem 0;
+  border-top:1px solid var(--rule);
+}
+.exp-row:first-of-type{border-top:0;padding-top:0}
+.exp-row:last-of-type{padding-bottom:0}
+.exp-date{
+  font:400 .78rem/1.6 var(--mono);
+  color:var(--mute);
+}
+.exp-role{
+  font:500 1.18rem/1.25 var(--serif);
+  margin:0 0 .18rem;
+}
+.exp-org{
+  font:400 .86rem/1.5 var(--sans);
+  color:var(--mute);
+  margin:0 0 .65rem;
+}
+.exp-list{
+  margin:0;padding-left:1.1rem;
+  color:var(--mid);font-size:.95rem;
+}
+.exp-list li{margin:.28rem 0}
+
+/* Skills index */
+.skill-table{border-top:1px solid var(--rule)}
+.skill-row{
+  display:grid;
+  grid-template-columns:minmax(0,17rem) minmax(0,1fr);
+  gap:.35rem 3.2rem;
+  padding:.9rem 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.skill-row dt{
+  font:500 .78rem/1.5 var(--mono);
+  color:var(--mute);
+}
+.skill-row dd{
+  margin:0;
+  font-size:.96rem;
+  color:var(--ink);
+}
+
+/* Education & Certifications */
+.edu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2.5rem 3.2rem;
+}
+.sub-kicker{
+  font:500 .76rem/1 var(--mono);
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin:0 0 .9rem;
+}
+.edu-item h3{
+  font:500 1.24rem/1.25 var(--serif);
+  margin:0 0 .35rem;
+}
+.edu-item p{
+  margin:0 0 .25rem;
+  color:var(--mid);
+  font-size:.96rem;
+}
+.edu-date{
+  font:400 .78rem/1.5 var(--mono);
+  color:var(--mute);
+}
+.cert-list{margin:0;padding:0;list-style:none}
+.cert-list li{
+  padding:.7rem 0;
+  border-top:1px solid var(--rule);
+}
+.cert-list li:first-child{border-top:0;padding-top:0}
+.cert-name{font-weight:500;font-size:.98rem;color:var(--ink)}
+.cert-meta{font:400 .76rem/1.5 var(--mono);color:var(--mute);margin-top:.15rem}
 
 /* Footer */
 footer{
-  margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  color:var(--mute);font-size:.88rem;
+  border-top:1px solid var(--ink);
+  padding:1.8rem 0 3rem;
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font:400 .78rem/1.5 var(--mono);
+  color:var(--mute);
 }
+.foot-right{display:flex;gap:1.5rem;flex-wrap:wrap}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(20,20,18,.92);
+  display:none;align-items:center;justify-content:center;
+  padding:2rem;cursor:zoom-out;
+}
+.lightbox.open{display:flex}
+.lightbox-inner{max-width:92vw;max-height:90vh;text-align:center}
+.lightbox img{
+  max-width:92vw;max-height:82vh;
+  width:auto;height:auto;
+  border-radius:2px;
+  border:1px solid rgba(255,255,255,.15);
+  background:#111;
+}
+.lightbox-cap{
+  font:400 .78rem/1.5 var(--mono);
+  color:#d6d3cb;
+  margin-top:.7rem;
+}
+.lightbox-close{
+  position:fixed;top:1.25rem;right:1.5rem;
+  background:none;border:1px solid rgba(255,255,255,.28);
+  color:#f5f4ef;font:400 .76rem/1 var(--mono);
+  padding:.5rem .8rem;border-radius:2px;cursor:pointer;
+}
+.lightbox-close:hover{border-color:#fff}
 
 /* Responsive */
-@media(max-width:720px){
-  .topnav a{display:none}
-  .media-grid-2,.compact-grid,.skills-grid,.two-col{grid-template-columns:1fr}
-  .card{padding:1.2rem}
-  .hero{padding:1.5rem 0 2rem}
-  .meta{white-space:normal}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:3.2rem 0 2.6rem;gap:1.6rem}
+  .hero-bio p{max-width:none}
+  .project,.exp-row,.skill-row,.edu-grid{grid-template-columns:1fr}
+  .proj-side{position:static}
+  .project{gap:1.2rem;padding:2.2rem 0}
+  .exp-row{gap:.3rem;padding:1.3rem 0}
+  .skill-row{gap:.15rem;padding:.75rem 0}
+  .fig-pair{grid-template-columns:1fr}
+  section{padding:2.8rem 0}
+}
+@media(max-width:520px){
+  .shell{padding:0 1.1rem}
+  nav{gap:1rem}
+  .lightbox{padding:1rem}
 }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#top">Nibin Baby Roshen</a>
-    <nav class="topnav" aria-label="Primary">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+
+<header id="top">
+  <div class="shell header-row">
+    <a class="site-mark" href="#top">Nibin Baby Roshen</a>
+    <nav aria-label="Primary">
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#education">education</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main class="shell">
   <div class="hero">
-    <div class="eyebrow"><span class="dot"></span>Open to AI/ML &amp; Software Engineering Roles</div>
-    <h1>Nibin Baby Roshen</h1>
-    <p class="lead">Final-year Computer Science student in Thiruvananthapuram, India. I build practical AI, computer vision, web, and IoT applications — from graph neural networks for vulnerability analysis to real-time pose and emotion tracking.</p>
-    <div class="contact-bar">
-      <a class="btn btn-primary" href="mailto:nibinroshen@gmail.com">nibinroshen@gmail.com</a>
-      <a class="btn" href="https://github.com/nibin12343" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="https://www.linkedin.com/in/nibin-baby-roshen-3a8387346/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <div>
+      <h1>Nibin Baby<br>Roshen</h1>
+      <div class="hero-loc">Thiruvananthapuram, Kerala, India &nbsp;·&nbsp; B.Tech CSE ’27</div>
+    </div>
+    <div class="hero-bio">
+      <p>Final-year Computer Science student working on machine learning, computer vision, and full-stack software. Currently finishing a binary vulnerability analyzer capstone and looking for AI/ML or software engineering roles.</p>
+      <div class="hero-links">
+        <a href="mailto:nibinroshen@gmail.com">nibinroshen@gmail.com</a>
+        <a href="https://github.com/nibin12343" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nibin-baby-roshen-3a8387346/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </div>
 
   <section id="projects">
-    <div class="section-head">
-      <h2>Projects</h2>
-      <span class="section-note">Selected work</span>
+    <div class="sec-label">
+      <h2>Selected Projects</h2>
+      <span class="sec-count">01 – 05</span>
     </div>
 
-    <article class="card">
-      <div class="card-top">
-        <h3>VulnGuard: AI-Based Vulnerability Analyser</h3>
-        <span class="meta">Capstone · Team of 4 · In progress</span>
+    <article class="project">
+      <div class="proj-side">
+        <div class="proj-num">01</div>
+        <h3>VulnGuard</h3>
+        <div class="proj-meta">Capstone &nbsp;·&nbsp; Team of 4<br>In progress, 2027</div>
+        <div class="proj-stack">Python / PyTorch Geometric / Flask / Ghidra</div>
+        <a class="proj-link" href="https://github.com/nibin12343/VulnGuard-An-AI-Based-Binary-Vulnerability-Analyzer" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
-      <div class="tags">
-        <span class="tag">Python</span><span class="tag">PyTorch Geometric</span><span class="tag">Flask</span><span class="tag">Ghidra</span><span class="tag">GCN + CNN + Attention</span>
-      </div>
-      <p>Hybrid graph, convolution, and attention system that detects 33 software weakness classes (CWE) in C/C++ source code and compiled PE, ELF, JAR, and Python wheel files. I trained the detection model and built parts of the frontend. On 1,527 test samples (Juliet 1.3 and FormAI-v2), it scored <strong>90.9%</strong> on vulnerable-or-safe classification and <strong>71.5%</strong> on exact CWE classification.</p>
-      <a class="card-link" href="https://github.com/nibin12343/VulnGuard-An-AI-Based-Binary-Vulnerability-Analyzer" target="_blank" rel="noopener">View source on GitHub ↗</a>
-      <div class="media-grid">
-        <figure><img alt="VulnGuard Observatory home screen" src="assets/vulnguard_homepage.png" loading="lazy"><figcaption>VulnGuard Observatory home screen</figcaption></figure>
-      </div>
-      <div class="media-grid-2">
-        <figure><img alt="Audit report for a vulnerable C file" src="assets/vulnguard_audit_report.png" loading="lazy"><figcaption>Audit report detecting CWE-476 (CRITICAL, CVSS 8.8)</figcaption></figure>
-        <figure><img alt="Differential audit showing remediation" src="assets/vulnguard_differential_report.png" loading="lazy"><figcaption>Differential audit verifying the patch removed the flaw</figcaption></figure>
+      <div class="proj-body">
+        <p>Detects 33 software weakness classes (CWE) in C/C++ source code and compiled PE, ELF, JAR, and Python wheel files using a hybrid GCN, CNN, and attention network. I trained the detection model and built parts of the frontend. On 1,527 test samples from Juliet 1.3 and FormAI-v2, it reached <strong>90.9%</strong> vulnerable-or-safe accuracy and <strong>71.5%</strong> exact CWE accuracy.</p>
+        <div class="fig-stack">
+          <figure>
+            <div class="frame"><img src="assets/vulnguard_homepage.png" alt="VulnGuard Observatory home screen" loading="lazy"></div>
+            <figcaption>Fig. 1.1 — Observatory home screen</figcaption>
+          </figure>
+          <div class="fig-pair">
+            <figure>
+              <div class="frame"><img src="assets/vulnguard_audit_report.png" alt="VulnGuard audit report for vuln.c showing CWE-476" loading="lazy"></div>
+              <figcaption>Fig. 1.2 — Audit report (CWE-476, CVSS 8.8)</figcaption>
+            </figure>
+            <figure>
+              <div class="frame"><img src="assets/vulnguard_differential_report.png" alt="Differential audit verifying remediation" loading="lazy"></div>
+              <figcaption>Fig. 1.3 — Differential check confirming patch</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </article>
 
-    <article class="card">
-      <div class="card-top">
+    <article class="project">
+      <div class="proj-side">
+        <div class="proj-num">02</div>
         <h3>AI Gym &amp; Fitness Assistant</h3>
-        <span class="meta">Solo · UNLOX Internship</span>
+        <div class="proj-meta">Solo<br>UNLOX Internship</div>
+        <div class="proj-stack">React / Flask / MediaPipe Pose / SQLite / Gemini</div>
+        <a class="proj-link" href="https://github.com/nibin12343/AI-Gym-Fitness-Assistant" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
-      <div class="tags">
-        <span class="tag">React</span><span class="tag">Flask</span><span class="tag">MediaPipe Pose</span><span class="tag">SQLite</span><span class="tag">Gemini</span>
+      <div class="proj-body">
+        <p>Tracks squats, push-ups, and bicep curls from a standard webcam using MediaPipe Pose. Reps are counted with a finite state machine using hysteresis and EMA smoothing to avoid jitter, with real-time form warnings, local SQLite workout history, and a Gemini coach that reads your recent sessions.</p>
+        <div class="fig-stack">
+          <figure>
+            <div class="frame">
+              <video controls playsinline preload="metadata" poster="assets/gym_dashboard.png">
+                <source src="assets/gym_workout_demo.webm" type="video/webm">
+                <source src="assets/gym_workout_demo.mp4" type="video/mp4">
+                Your browser cannot play this video. <a href="assets/gym_workout_demo.webm">Download demo</a>.
+              </video>
+            </div>
+            <figcaption>Fig. 2.1 — One-minute demo: dashboard, live rep counting, form feedback, and analytics</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="assets/gym_buddy_chat_demo.png" alt="AI coach chat interface" loading="lazy"></div>
+            <figcaption>Fig. 2.2 — Session-aware coach chat</figcaption>
+          </figure>
+        </div>
       </div>
-      <p>Tracks squats, push-ups, and bicep curls live from a webcam using MediaPipe Pose. Counts repetitions and flags poor form using a finite state machine with hysteresis and EMA smoothing, logs workout history in SQLite, and includes a Gemini-powered coach grounded in recent sessions.</p>
-      <a class="card-link" href="https://github.com/nibin12343/AI-Gym-Fitness-Assistant" target="_blank" rel="noopener">View source on GitHub ↗</a>
-      <div class="media-grid">
+    </article>
+
+    <article class="project">
+      <div class="proj-side">
+        <div class="proj-num">03</div>
+        <h3>AquaGuardian</h3>
+        <div class="proj-meta">Hardware &amp; Web<br>IoT Water Monitor</div>
+        <div class="proj-stack">ESP32 / C++ / pH &amp; TDS Sensors / REST APIs</div>
+        <a class="proj-link" href="https://github.com/nibin12343/Water-Monitoring-System" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+      <div class="proj-body">
+        <p>Measures overhead tank water level alongside pH and TDS in real time, switches the pump automatically with threshold hysteresis or manually from the browser, and serves its monitoring interface directly from the ESP32 over local Wi-Fi.</p>
+        <div class="fig-pair">
+          <figure>
+            <div class="frame"><img src="assets/aquaguardian_prototype.jpg" alt="AquaGuardian IoT prototype setup on glass table" loading="lazy"></div>
+            <figcaption>Fig. 3.1 — Prototype enclosure, tank, probes, and laptop</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="assets/aquaguardian_dashboard.png" alt="AquaGuardian embedded ESP32 water quality dashboard" loading="lazy"></div>
+            <figcaption>Fig. 3.2 — ESP32 web dashboard (sample readings)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="proj-side">
+        <div class="proj-num">04</div>
+        <h3>AI Emotion Analytics</h3>
+        <div class="proj-meta">Solo<br>UNLOX Internship</div>
+        <div class="proj-stack">Python / DeepFace / OpenCV / Streamlit</div>
+        <a class="proj-link" href="https://github.com/nibin12343/AI-Emotion-Analytics-System" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+      <div class="proj-body">
+        <p>Reads a live webcam feed, detects faces with OpenCV, and classifies seven facial expressions every third frame using pretrained DeepFace models to keep rendering responsive, showing the bounding box, dominant emotion, and confidence score in Streamlit.</p>
         <figure>
-          <video controls playsinline preload="metadata" poster="assets/gym_dashboard.png">
-            <source src="assets/gym_workout_demo.webm" type="video/webm">
-            <source src="assets/gym_workout_demo.mp4" type="video/mp4">
-            Your browser does not support embedded video. <a href="assets/gym_workout_demo.webm">Download the demo video</a>.
-          </video>
-          <figcaption>One-minute demo: dashboard, live rep counting, form feedback, analytics, and AI coach</figcaption>
+          <div class="frame"><img src="assets/emotion_detection_output.png" alt="Live webcam emotion detection output showing Neutral 100%" loading="lazy"></div>
+          <figcaption>Fig. 4.1 — Live detection output on a webcam feed</figcaption>
         </figure>
-        <figure><img alt="AI Workout Buddy chat interface" src="assets/gym_buddy_chat_demo.png" loading="lazy"><figcaption>Gemini-powered AI coach chat</figcaption></figure>
       </div>
     </article>
 
-    <article class="card">
-      <div class="card-top">
-        <h3>AI Emotion Analytics System</h3>
-        <span class="meta">Solo · UNLOX Internship</span>
-      </div>
-      <div class="tags">
-        <span class="tag">Python</span><span class="tag">DeepFace</span><span class="tag">OpenCV</span><span class="tag">Streamlit</span>
-      </div>
-      <p>Reads a live webcam feed and classifies seven facial emotions using pretrained DeepFace models, displaying a face bounding box, dominant emotion, and confidence score on a Streamlit dashboard.</p>
-      <a class="card-link" href="https://github.com/nibin12343/AI-Emotion-Analytics-System" target="_blank" rel="noopener">View source on GitHub ↗</a>
-      <div class="media-grid">
-        <figure><img alt="Emotion detection on a live webcam feed" src="assets/emotion_detection_output.png" loading="lazy"><figcaption>Real-time emotion detection with bounding box and confidence card</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-top">
+    <article class="project">
+      <div class="proj-side">
+        <div class="proj-num">05</div>
         <h3>CareerPath Agent</h3>
-        <span class="meta">Team of 2</span>
+        <div class="proj-meta">Team of 2<br>BharatCares Internship</div>
+        <div class="proj-stack">Python / Gemini / ChromaDB / RAG / Streamlit</div>
+        <a class="proj-link" href="https://github.com/mohmedfahad/careerpathagent" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
-      <div class="tags">
-        <span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">ChromaDB</span><span class="tag">RAG</span><span class="tag">Streamlit</span>
-      </div>
-      <p>RAG-based chat career adviser built around four agent pillars (Perception, Reasoning, Action, Adaptation) that ranks options, highlights skill gaps, and generates a structured learning roadmap.</p>
-      <a class="card-link" href="https://github.com/mohmedfahad/careerpathagent" target="_blank" rel="noopener">View source on GitHub ↗</a>
-      <div class="media-grid">
-        <figure><img alt="CareerPath Agent Streamlit UI showing recommendation report" src="assets/careerpath_demo.png" loading="lazy"><figcaption>Streamlit UI rendered from app.py with sample output from example_chat_output.md</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-top">
-        <h3>AquaGuardian: Water Monitoring System</h3>
-        <span class="meta">IoT · ESP32</span>
-      </div>
-      <div class="tags">
-        <span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">pH &amp; TDS Sensors</span><span class="tag">REST APIs</span><span class="tag">Web Dashboard</span>
-      </div>
-      <p>Monitors tank water level and water quality (pH and TDS) in real time, controls the pump automatically or manually with threshold hysteresis, and serves an embedded web dashboard directly from the ESP32.</p>
-      <a class="card-link" href="https://github.com/nibin12343/Water-Monitoring-System" target="_blank" rel="noopener">View source on GitHub ↗</a>
-      <div class="media-grid-2">
-        <figure><img alt="AquaGuardian IoT prototype setup" src="assets/aquaguardian_prototype.jpg" loading="lazy"><figcaption>AquaGuardian IoT prototype setup</figcaption></figure>
-        <figure><img alt="AquaGuardian ESP32 web dashboard" src="assets/aquaguardian_dashboard.png" loading="lazy"><figcaption>Embedded ESP32 Water Quality Monitor dashboard (sample readings)</figcaption></figure>
+      <div class="proj-body">
+        <p>A conversational career advisor built around four steps: perception, reasoning, action, and adaptation. It extracts a user profile from chat, retrieves matching roles via ChromaDB, compares skill gaps against user constraints like budget, and revises its roadmap when preferences change.</p>
+        <figure>
+          <div class="frame"><img src="assets/careerpath_demo.png" alt="CareerPath Agent Streamlit UI displaying recommendation report" loading="lazy"></div>
+          <figcaption>Fig. 5.1 — Streamlit UI rendered with sample output from example_chat_output.md</figcaption>
+        </figure>
       </div>
     </article>
   </section>
 
   <section id="experience">
-    <div class="section-head">
+    <div class="sec-label">
       <h2>Experience</h2>
-      <span class="section-note">Internships</span>
+      <span class="sec-count">Internships</span>
     </div>
 
-    <article class="card">
-      <div class="card-top">
-        <h3>AI Automation &amp; Intelligent Solutions Intern</h3>
-        <span class="meta">Jun 2026 – Jul 2026</span>
+    <div class="exp-row">
+      <div class="exp-date">Jun 2026 – Jul 2026</div>
+      <div>
+        <h3 class="exp-role">AI Automation &amp; Intelligent Solutions Intern</h3>
+        <div class="exp-org">BharatCares (AICTE, IBM SkillsBuild)</div>
+        <ul class="exp-list">
+          <li>Co-developed CareerPath Agent (team of 2) using Gemini, ChromaDB (RAG), and Streamlit.</li>
+          <li>Built the career-ranking flow to compare options, flag skill gaps, and map out learning plans.</li>
+        </ul>
       </div>
-      <div class="cert-meta">BharatCares (AICTE, IBM SkillsBuild)</div>
-      <ul>
-        <li>Co-developed CareerPath Agent (team of 2), a RAG-based career adviser built with Gemini, ChromaDB, and Streamlit.</li>
-        <li>Helped users compare career options, spot skill gaps, and follow a structured learning roadmap.</li>
-      </ul>
-    </article>
+    </div>
 
-    <article class="card">
-      <div class="card-top">
-        <h3>AI Intern</h3>
-        <span class="meta">Jan 2026 – Apr 2026</span>
+    <div class="exp-row">
+      <div class="exp-date">Jan 2026 – Apr 2026</div>
+      <div>
+        <h3 class="exp-role">AI Intern</h3>
+        <div class="exp-org">Trivion Technology India (UNLOX Edge)</div>
+        <ul class="exp-list">
+          <li>Built the AI Gym &amp; Fitness Assistant for webcam exercise tracking, rep counting, and form feedback with MediaPipe Pose, React, Flask, and SQLite.</li>
+          <li>Created a scikit-learn workflow in Google Colab covering training, evaluation, and deployment.</li>
+        </ul>
       </div>
-      <div class="cert-meta">Trivion Technology India (UNLOX Edge)</div>
-      <ul>
-        <li>Built the AI Gym &amp; Fitness Assistant for live webcam exercise tracking, rep counting, and form feedback using MediaPipe Pose, React, Flask, and SQLite.</li>
-        <li>Developed an end-to-end scikit-learn workflow in Google Colab covering model development, evaluation, and deployment.</li>
-      </ul>
-    </article>
+    </div>
 
-    <article class="card">
-      <div class="card-top">
-        <h3>AI Intern (online)</h3>
-        <span class="meta">Jun 2025 · 1 week</span>
+    <div class="exp-row">
+      <div class="exp-date">Jun 2025 &nbsp;·&nbsp; 1 week</div>
+      <div>
+        <h3 class="exp-role">AI Intern (online)</h3>
+        <div class="exp-org">QNAYDS LLP</div>
+        <ul class="exp-list">
+          <li>Built small ML projects with Keras neural networks and linear regression during a one-week programme.</li>
+        </ul>
       </div>
-      <div class="cert-meta">QNAYDS LLP</div>
-      <ul>
-        <li>Built small ML projects using Keras neural networks and linear regression during the 1-week programme.</li>
-      </ul>
-    </article>
+    </div>
   </section>
 
   <section id="skills">
-    <div class="section-head">
+    <div class="sec-label">
       <h2>Technical Skills</h2>
     </div>
-    <div class="skills-grid">
-      <div class="skill-group"><div class="skill-label">Languages</div><p>Python, C, JavaScript</p></div>
-      <div class="skill-group"><div class="skill-label">AI / ML</div><p>PyTorch, PyTorch Geometric, Keras, scikit-learn, CNN, GCN, self-attention, regression, classification</p></div>
-      <div class="skill-group"><div class="skill-label">Computer Vision</div><p>OpenCV, MediaPipe, DeepFace, pose estimation</p></div>
-      <div class="skill-group"><div class="skill-label">Generative AI</div><p>Google Gemini, RAG, ChromaDB</p></div>
-      <div class="skill-group"><div class="skill-label">Web &amp; Data</div><p>React, Vite, Tailwind CSS, Flask, SQLite, REST APIs, Pandas, NumPy, Matplotlib, Seaborn</p></div>
-      <div class="skill-group"><div class="skill-label">Tools</div><p>Git, GitHub, Ghidra, Streamlit, Google Colab, VS Code, Linux, ESP32</p></div>
-    </div>
+    <dl class="skill-table" style="margin:0">
+      <div class="skill-row"><dt>Languages</dt><dd>Python, C, JavaScript</dd></div>
+      <div class="skill-row"><dt>AI / ML</dt><dd>PyTorch, PyTorch Geometric, Keras, scikit-learn, CNN, GCN, self-attention, classification, regression</dd></div>
+      <div class="skill-row"><dt>Computer Vision</dt><dd>OpenCV, MediaPipe, DeepFace, pose estimation</dd></div>
+      <div class="skill-row"><dt>Generative AI</dt><dd>Google Gemini, RAG, ChromaDB</dd></div>
+      <div class="skill-row"><dt>Web &amp; Data</dt><dd>React, Vite, Tailwind CSS, Flask, SQLite, REST APIs, Pandas, NumPy, Matplotlib, Seaborn</dd></div>
+      <div class="skill-row"><dt>Tools</dt><dd>Git, GitHub, Ghidra, Streamlit, Google Colab, VS Code, Linux, ESP32</dd></div>
+    </dl>
   </section>
 
   <section id="education">
-    <div class="section-head">
+    <div class="sec-label">
       <h2>Education &amp; Certifications</h2>
     </div>
-    <div class="two-col">
-      <article class="card">
-        <div class="skill-label">Education</div>
+    <div class="edu-grid">
+      <div class="edu-item">
+        <div class="sub-kicker">Education</div>
         <h3>B.Tech, Computer Science and Engineering</h3>
-        <p style="margin-bottom:.25rem">St. Thomas Institute for Science &amp; Technology, Thiruvananthapuram</p>
-        <div class="cert-meta">Sep 2023 – May 2027</div>
-      </article>
-
-      <article class="card">
-        <div class="skill-label">Certifications</div>
-        <div class="cert-item">
-          <p class="cert-title">Machine Learning Mastery Bootcamp</p>
-          <div class="cert-meta">DevTown · Jun 2026</div>
-        </div>
-        <div class="cert-item">
-          <p class="cert-title">Python Certificate</p>
-          <div class="cert-meta">Udemy · Apr 2025</div>
-        </div>
-      </article>
+        <p>St. Thomas Institute for Science &amp; Technology, Thiruvananthapuram</p>
+        <div class="edu-date">Sep 2023 – May 2027</div>
+      </div>
+      <div>
+        <div class="sub-kicker">Certifications</div>
+        <ul class="cert-list">
+          <li>
+            <div class="cert-name">Machine Learning Mastery Bootcamp</div>
+            <div class="cert-meta">DevTown &nbsp;·&nbsp; Jun 2026</div>
+          </li>
+          <li>
+            <div class="cert-name">Python Certificate</div>
+            <div class="cert-meta">Udemy &nbsp;·&nbsp; Apr 2025</div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
-
-  <footer>
-    <span>© 2026 Nibin Baby Roshen · Thiruvananthapuram, India</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
 </main>
+
+<footer class="shell">
+  <span>© 2026 Nibin Baby Roshen</span>
+  <div class="foot-right">
+    <a href="mailto:nibinroshen@gmail.com">nibinroshen@gmail.com</a>
+    <a href="https://github.com/nibin12343" target="_blank" rel="noopener">github</a>
+    <a href="https://www.linkedin.com/in/nibin-baby-roshen-3a8387346/" target="_blank" rel="noopener">linkedin</a>
+    <a href="#top">top ↑</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button type="button" class="lightbox-close" id="lbClose">close [esc]</button>
+  <div class="lightbox-inner">
+    <img id="lbImg" alt="">
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+</div>
 
 <script>
 (function(){
-  const btn = document.getElementById('themeToggle');
-  const root = document.documentElement;
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  const lbClose = document.getElementById('lbClose');
 
-  function currentTheme(){
-    return root.getAttribute('data-theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function open(img){
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    const cap = img.closest('figure')?.querySelector('figcaption');
+    lbCap.textContent = cap ? cap.textContent : img.alt;
+    lb.classList.add('open');
   }
-  function updateLabel(){
-    btn.textContent = currentTheme() === 'dark' ? '☀ Light' : '☾ Dark';
-  }
-  updateLabel();
-  btn.addEventListener('click', function(){
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    updateLabel();
+  function close(){ lb.classList.remove('open'); }
+
+  document.querySelectorAll('.frame img').forEach(img => {
+    img.addEventListener('click', () => open(img));
   });
+  lb.addEventListener('click', e => { if (e.target !== lbImg) close(); });
+  lbClose.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 </script>
 </body>
